@@ -24,7 +24,7 @@
       background: var(--bg);
       line-height: 1.6;
     }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
     header {
       position: sticky; top: 0; z-index: 50;
@@ -32,9 +32,12 @@
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
-    .brand img { height: 38px; width: auto; border-radius: 6px; object-fit: contain; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+    .brand img {
+      height: 44px; width: auto; max-width: 140px;
+      border-radius: 8px; object-fit: contain; background: #fff; padding: 3px;
+    }
     .nav-links { display: flex; gap: 22px; list-style: none; }
     .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
     .nav-links a:hover { color: #fff; }
@@ -61,7 +64,7 @@
 
     section { padding: 72px 0; }
     h2 { font-size: clamp(24px, 3.5vw, 34px); color: var(--navy); margin-bottom: 12px; }
-    .section-sub { color: var(--muted); margin-bottom: 36px; max-width: 680px; }
+    .section-sub { color: var(--muted); margin-bottom: 36px; max-width: 720px; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
     .card {
@@ -82,9 +85,52 @@
     .work-item img { width: 100%; height: 220px; object-fit: cover; display: block; background: #e2e8f0; }
     .work-item .caption { padding: 14px 16px; font-weight: 600; color: var(--navy); font-size: 15px; }
 
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
-    .step { background: var(--card); border-left: 4px solid var(--orange); padding: 20px; border-radius: 8px; }
-    .step strong { display: block; color: var(--navy); font-size: 16px; margin-bottom: 6px; }
+    /* 25 етапів робіт */
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .phase-card.accent { border-top-color: var(--orange); }
+    .phase-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--orange-hover);
+      margin-bottom: 14px;
+    }
+    .stage-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .stage-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text);
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .stage-num {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phase-card.accent .stage-num { background: var(--orange); }
 
     .contact-box {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;
@@ -111,13 +157,13 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#">
-        <img src="%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF.jpg" alt="Точка Ремонту" onerror="this.style.display='none'" />
+        <img src="%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF.jpg" alt="Логотип Точка Ремонту" onerror="this.style.display='none'" />
         <span>Точка Ремонту</span>
       </a>
       <ul class="nav-links">
         <li><a href="#services">Послуги</a></li>
         <li><a href="#portfolio">Дизайни</a></li>
-        <li><a href="#process">Етапи</a></li>
+        <li><a href="#process">25 етапів</a></li>
         <li><a href="#contact">Контакти</a></li>
       </ul>
       <a class="btn btn-sm" href="#contact">Заявка</a>
@@ -195,13 +241,52 @@
 
   <section id="process">
     <div class="container">
-      <h2>Як ми працюємо</h2>
-      <p class="section-sub">Чотири зрозумілі кроки без хаосу.</p>
-      <div class="steps">
-        <div class="step"><strong>1. Заявка та консультація</strong>Уточнюємо площу, задачі та строки.</div>
-        <div class="step"><strong>2. Замір і технічний проєкт</strong>Фіксуємо реальну геометрію та потреби.</div>
-        <div class="step"><strong>3. Кошторис і договір</strong>Погоджуємо етапи робіт та матеріали.</div>
-        <div class="step"><strong>4. Виконання та здача</strong>Контроль якості й передача готового об’єкта.</div>
+      <h2>Етапи робіт — 25 кроків до готового об’єкта</h2>
+      <p class="section-sub">Чітка послідовність процесів дозволяє уникнути переробок і тримати бюджет під контролем.</p>
+
+      <div class="phases-grid">
+        <div class="phase-card">
+          <div class="phase-title">1. Підготовка та чорнова база</div>
+          <ul class="stage-list">
+            <li class="stage-item"><span class="stage-num">1</span>План електрики</li>
+            <li class="stage-item"><span class="stage-num">2</span>Перепланування</li>
+            <li class="stage-item"><span class="stage-num">3</span>Заміри дверних проємів</li>
+            <li class="stage-item"><span class="stage-num">4</span>Траси кондиціонерів</li>
+            <li class="stage-item"><span class="stage-num">5</span>Чорновий електромонтаж</li>
+            <li class="stage-item"><span class="stage-num">6</span>Чорнова сантехніка</li>
+            <li class="stage-item"><span class="stage-num">7</span>Штукатурка стін</li>
+            <li class="stage-item"><span class="stage-num">8</span>Стяжка підлоги</li>
+          </ul>
+        </div>
+
+        <div class="phase-card accent">
+          <div class="phase-title">2. Інженерія та чистова обробка</div>
+          <ul class="stage-list">
+            <li class="stage-item"><span class="stage-num">9</span>Другий етап сантехніки</li>
+            <li class="stage-item"><span class="stage-num">10</span>Підняття дверних проємів</li>
+            <li class="stage-item"><span class="stage-num">11</span>Електрика — 2-й етап</li>
+            <li class="stage-item"><span class="stage-num">12</span>Гіпсокартонні роботи</li>
+            <li class="stage-item"><span class="stage-num">13</span>Плиточні роботи</li>
+            <li class="stage-item"><span class="stage-num">14</span>Малярні роботи</li>
+            <li class="stage-item"><span class="stage-num">15</span>Вкладання підлоги</li>
+            <li class="stage-item"><span class="stage-num">16</span>Чистова електрика</li>
+            <li class="stage-item"><span class="stage-num">17</span>Монтаж дверей</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-title">3. Комплектація та здача</div>
+          <ul class="stage-list">
+            <li class="stage-item"><span class="stage-num">18</span>Монтаж плінтусу</li>
+            <li class="stage-item"><span class="stage-num">19</span>Натяжні стелі</li>
+            <li class="stage-item"><span class="stage-num">20</span>Кондиціонери</li>
+            <li class="stage-item"><span class="stage-num">21</span>Чистова сантехніка</li>
+            <li class="stage-item"><span class="stage-num">22</span>Меблювання</li>
+            <li class="stage-item"><span class="stage-num">23</span>Встановлення техніки</li>
+            <li class="stage-item"><span class="stage-num">24</span>Клінінг</li>
+            <li class="stage-item"><span class="stage-num">25</span>Фінальна перевірка та здача об’єкта</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
