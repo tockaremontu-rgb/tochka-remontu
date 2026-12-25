@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Точка Ремонту — ремонт і технічні проєкти в Бородянці та Бучанському районі</title>
+  <style>
+    :root {
+      --navy: #0f243e;
+      --navy-dark: #091729;
+      --orange: #f97316;
+      --orange-hover: #ea580c;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(15, 36, 62, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+    .brand img { height: 38px; width: auto; border-radius: 6px; object-fit: contain; }
+    .nav-links { display: flex; gap: 22px; list-style: none; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-block; background: var(--orange); color: #fff;
+      text-decoration: none; font-weight: 600; padding: 12px 22px;
+      border-radius: 8px; border: none; cursor: pointer; font-size: 15px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--orange-hover); }
+    .btn-sm { padding: 9px 16px; font-size: 14px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #1d4ed8 100%);
+      color: #fff; padding: 84px 0;
+    }
+    .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin-bottom: 18px; max-width: 760px; }
+    .hero p { color: #dbeafe; font-size: 18px; max-width: 640px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-outline {
+      color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      padding: 11px 20px; border-radius: 8px; text-decoration: none; font-weight: 500;
+    }
+
+    section { padding: 72px 0; }
+    h2 { font-size: clamp(24px, 3.5vw, 34px); color: var(--navy); margin-bottom: 12px; }
+    .section-sub { color: var(--muted); margin-bottom: 36px; max-width: 640px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .card h3 { color: var(--navy); font-size: 19px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .badge {
+      display: inline-block; background: #fff7ed; color: var(--orange-hover);
+      font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .work-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    }
+    .work-item img { width: 100%; height: 220px; object-fit: cover; display: block; background: #e2e8f0; }
+    .work-item .caption { padding: 14px 16px; font-weight: 600; color: var(--navy); font-size: 15px; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .step { background: var(--card); border-left: 4px solid var(--orange); padding: 20px; border-radius: 8px; }
+    .step strong { display: block; color: var(--navy); font-size: 16px; margin-bottom: 6px; }
+
+    .contact-box {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 32px;
+    }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+    input, textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 15px; margin-bottom: 14px; font-family: inherit;
+    }
+    .status { margin-top: 10px; font-size: 14px; font-weight: 600; }
+    .contact-link { color: var(--navy); font-weight: 700; text-decoration: none; }
+    .contact-link:hover { color: var(--orange-hover); }
+
+    footer { background: var(--navy-dark); color: #94a3b8; padding: 28px 0; text-align: center; font-size: 14px; }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="Точка Ремонту" onerror="this.style.display='none'" />
+        <span>Точка Ремонту</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Послуги</a></li>
+        <li><a href="#portfolio">Роботи</a></li>
+        <li><a href="#process">Етапи</a></li>
+        <li><a href="#contact">Контакти</a></li>
+      </ul>
+      <a class="btn btn-sm" href="#contact">Заявка</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Бородянка та Бучанський район</span>
+      <h1>Ваш ремонт розпочинається тут</h1>
+      <p>Комплексний ремонт квартир і будинків, технічні проєкти та прозора організація робіт — від заміру до здачі об’єкта.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#contact">Розрахувати ремонт</a>
+        <a class="btn-outline" href="tel:+380687471772">068 747 17 72</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2>Послуги</h2>
+      <p class="section-sub">Оберіть формат під ваш об’єкт — підкажемо оптимальне рішення без зайвих витрат.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge">01</span>
+          <h3>Технічний проєкт</h3>
+          <p>Обміри, плани демонтажу та монтажу, розкладка електрики, сантехніки й матеріалів для точного кошторису.</p>
+        </div>
+        <div class="card">
+          <span class="badge">02</span>
+          <h3>Ремонт під ключ</h3>
+          <p>Повний цикл оздоблювальних і монтажних робіт у квартирах, таунхаусах та приватних будинках.</p>
+        </div>
+        <div class="card">
+          <span class="badge">03</span>
+          <h3>Постачання матеріалів</h3>
+          <p>Підбір і доставка чорнових та чистових матеріалів напряму від перевірених постачальників.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio" style="background:#eef2f7;">
+    <div class="container">
+      <h2>Приклади робіт</h2>
+      <p class="section-sub">Замініть назви файлів <code>work1.jpg</code>, <code>work2.jpg</code>, <code>work3.jpg</code> на реальні фото у вашій папці.</p>
+      <div class="portfolio-grid">
+        <div class="work-item">
+          <img src="work1.jpg" alt="Об’єкт 1" onerror="this.alt='Додайте work1.jpg у папку'" />
+          <div class="caption">Квартира — чорнові та чистові роботи</div>
+        </div>
+        <div class="work-item">
+          <img src="work2.jpg" alt="Об’єкт 2" onerror="this.alt='Додайте work2.jpg у папку'" />
+          <div class="caption">Санвузол — плитка та інженерія</div>
+        </div>
+        <div class="work-item">
+          <img src="work3.jpg" alt="Об’єкт 3" onerror="this.alt='Додайте work3.jpg у папку'" />
+          <div class="caption">Будинок — технічний проєкт і реалізація</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <h2>Як ми працюємо</h2>
+      <p class="section-sub">Чотири зрозумілі кроки без хаосу.</p>
+      <div class="steps">
+        <div class="step"><strong>1. Заявка та консультація</strong>Уточнюємо площу, задачі та строки.</div>
+        <div class="step"><strong>2. Замір і технічний проєкт</strong>Фіксуємо реальну геометрію та потреби.</div>
+        <div class="step"><strong>3. Кошторис і договір</strong>Погоджуємо етапи робіт та матеріали.</div>
+        <div class="step"><strong>4. Виконання та здача</strong>Контроль якості й передача готового об’єкта.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <h2>Залишити заявку</h2>
+          <p class="section-sub" style="margin-bottom:20px;">Заповніть форму — зв’яжемося з вами та підкажемо наступний крок.</p>
+          <form id="leadForm">
+            <input type="hidden" name="access_key" value="a44a5ed5-c957-458c-95a0-c4a2a75e93fb" />
+            <input type="hidden" name="subject" value="Нова заявка з сайту Точка Ремонту" />
+
+            <label for="name">Ваше ім’я</label>
+            <input id="name" name="name" type="text" required placeholder="Олександр" />
+
+            <label for="phone">Телефон або месенджер</label>
+            <input id="phone" name="phone" type="text" required placeholder="+380687471772" />
+
+            <label for="message">Коротко про об’єкт</label>
+            <textarea id="message" name="message" rows="3" placeholder="Наприклад: 2-кімнатна квартира, потрібен технічний проєкт"></textarea>
+
+            <button class="btn" type="submit">Надіслати заявку</button>
+            <div class="status" id="formStatus"></div>
+          </form>
+        </div>
+
+        <div>
+          <h3>Контакти</h3>
+          <p style="margin-top:12px; color:var(--muted);">
+            <strong>Локація:</strong> Бородянка, Бучанський район<br />
+            <strong>Телефон:</strong> <a class="contact-link" href="tel:+380687471772">068 747 17 72</a><br />
+            <strong>Месенджери:</strong> Telegram / Viber за номером телефону
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Точка Ремонту. Усі права захищено.</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("leadForm");
+    const statusEl = document.getElementById("formStatus");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusEl.textContent = "Відправляємо...";
+      statusEl.style.color = "#0f243e";
+
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+
+        if (result.success) {
+          statusEl.textContent = "Дякуємо! Заявку надіслано.";
+          statusEl.style.color = "#15803d";
+          form.reset();
+        } else {
+          statusEl.textContent = "Помилка відправки. Спробуйте ще раз або зателефонуйте.";
+          statusEl.style.color = "#b91c1c";
+        }
+      } catch {
+        statusEl.textContent = "Немає з’єднання. Перевірте інтернет і спробуйте ще раз.";
+        statusEl.style.color = "#b91c1c";
+      }
+    });
+  </script>
+</body>
+</html>
