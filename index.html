@@ -7,14 +7,17 @@
   <style>
     :root {
       --navy: #0f243e;
-      --navy-dark: #091729;
+      --navy-dark: #081322;
+      --navy-mid: #163357;
       --orange: #f97316;
       --orange-hover: #ea580c;
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
       --border: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(15, 36, 62, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 36, 62, 0.10);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -26,139 +29,221 @@
     }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
+    /* Шапка */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(15, 36, 62, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(8, 19, 34, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 14px; }
-    .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: 0.01em; }
     .brand img {
-      height: 44px; width: auto; max-width: 140px;
+      height: 46px; width: auto; max-width: 140px;
       border-radius: 8px; object-fit: contain; background: #fff; padding: 3px;
     }
     .nav-links { display: flex; gap: 20px; list-style: none; }
-    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; }
-    .nav-links a:hover { color: #fff; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--orange); }
     .header-actions { display: flex; align-items: center; gap: 8px; }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       background: var(--orange); color: #fff; text-decoration: none; font-weight: 600;
-      padding: 12px 22px; border-radius: 8px; border: none; cursor: pointer; font-size: 15px;
-      transition: background 0.2s;
+      padding: 13px 24px; border-radius: 10px; border: none; cursor: pointer; font-size: 15px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
     }
-    .btn:hover { background: var(--orange-hover); }
-    .btn-sm { padding: 8px 13px; font-size: 13px; }
-    .btn-tg { background: #0284c7; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--orange-hover); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(249, 115, 22, 0.45); }
+    .btn-sm { padding: 8px 13px; font-size: 13px; box-shadow: none; }
+    .btn-tg { background: #0284c7; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
     .btn-tg:hover { background: #0369a1; }
-    .btn-vb { background: #7c3aed; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-vb { background: #7c3aed; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
     .btn-vb:hover { background: #6d28d9; }
 
+    /* Головний екран (Hero) */
     .hero {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #1d4ed8 100%);
-      color: #fff; padding: 84px 0;
+      position: relative;
+      background:
+        linear-gradient(125deg, rgba(8, 19, 34, 0.94) 0%, rgba(15, 36, 62, 0.88) 58%, rgba(22, 51, 87, 0.80) 100%),
+        url("2eed1e14-77ce-4719-b925-4b1eaa318c4c.webp") center/cover no-repeat;
+      color: #fff;
+      padding: 96px 0 88px;
+      border-bottom: 4px solid var(--orange);
     }
-    .hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin-bottom: 18px; max-width: 760px; }
-    .hero p { color: #dbeafe; font-size: 18px; max-width: 640px; margin-bottom: 28px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(249, 115, 22, 0.18);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #fed7aa;
+      font-weight: 700; font-size: 13px;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(32px, 5.2vw, 52px); line-height: 1.12; margin-bottom: 18px; max-width: 780px; font-weight: 800; }
+    .hero p { color: #e2e8f0; font-size: clamp(16px, 2vw, 19px); max-width: 660px; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 36px; }
     .btn-outline {
-      color: #fff; border: 1px solid rgba(255,255,255,0.35);
-      padding: 11px 20px; border-radius: 8px; text-decoration: none; font-weight: 500;
+      color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.4);
+      padding: 12px 22px; border-radius: 10px; text-decoration: none; font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
     }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+    .hero-metrics {
+      display: flex; flex-wrap: wrap; gap: 24px 40px;
+      padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .metric strong { display: block; font-size: 22px; color: var(--orange); line-height: 1.2; }
+    .metric span { font-size: 13px; color: #cbd5e1; }
 
-    section { padding: 72px 0; }
-    h2 { font-size: clamp(24px, 3.5vw, 34px); color: var(--navy); margin-bottom: 12px; }
-    .section-sub { color: var(--muted); margin-bottom: 36px; max-width: 720px; }
+    /* Секції */
+    section { padding: 76px 0; }
+    .section-alt { background: #e8eef5; }
+    .eyebrow {
+      display: inline-block; color: var(--orange-hover); font-weight: 700;
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(25px, 3.6vw, 36px); color: var(--navy); margin-bottom: 12px; line-height: 1.2; }
+    .section-sub { color: var(--muted); margin-bottom: 36px; max-width: 720px; font-size: 16px; }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; }
+    /* Послуги та Чому обирають нас */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 24px;
+      border-radius: 14px; padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .card h3 { color: var(--navy); font-size: 19px; margin-bottom: 8px; }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
+    .card h3 { color: var(--navy); font-size: 19px; margin-bottom: 10px; }
     .card p { color: var(--muted); font-size: 15px; }
     .badge {
       display: inline-block; background: #fff7ed; color: var(--orange-hover);
-      font-weight: 700; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px; margin-bottom: 14px;
+      border: 1px solid #ffedd5;
     }
+    .trust-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px; padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .trust-card h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
+    .trust-card p { font-size: 14px; color: var(--muted); }
 
-    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    /* Портфоліо */
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
     .work-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
     }
-    .work-item img { width: 100%; height: 220px; object-fit: cover; display: block; background: #e2e8f0; }
-    .work-item .caption { padding: 14px 16px; font-weight: 600; color: var(--navy); font-size: 15px; }
+    .work-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .work-item img {
+      width: 100%; height: 230px; object-fit: cover; display: block;
+      background: #e2e8f0; transition: transform 0.35s;
+    }
+    .work-item:hover img { transform: scale(1.03); }
+    .work-meta { padding: 16px 18px; }
+    .work-meta .caption { font-weight: 700; color: var(--navy); font-size: 15px; margin-bottom: 4px; }
+    .work-meta span { font-size: 13px; color: var(--muted); }
 
+    /* 25 етапів */
     .phases-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px;
     }
     .phase-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--navy);
-      border-radius: 12px;
-      padding: 22px;
+      background: var(--card); border: 1px solid var(--border);
+      border-top: 4px solid var(--navy); border-radius: 14px; padding: 24px;
+      box-shadow: var(--shadow-sm);
     }
     .phase-card.accent { border-top-color: var(--orange); }
     .phase-title {
-      font-size: 15px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--orange-hover);
-      margin-bottom: 14px;
+      font-size: 14px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--orange-hover); margin-bottom: 16px;
     }
     .stage-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
     .stage-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 15px;
-      color: var(--text);
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: #f8fafc;
+      display: flex; align-items: center; gap: 12px; font-size: 15px;
+      color: var(--text); padding: 7px 10px; border-radius: 8px; background: #f8fafc;
+      border: 1px solid #eef2f6;
     }
     .stage-num {
-      flex: 0 0 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: var(--navy);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      flex: 0 0 28px; height: 28px; border-radius: 999px;
+      background: var(--navy); color: #fff; font-size: 12px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
     }
     .phase-card.accent .stage-num { background: var(--orange); }
 
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
+    .faq-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0 20px; box-shadow: var(--shadow-sm);
+    }
+    .faq-item summary {
+      list-style: none; cursor: pointer; padding: 18px 0;
+      font-weight: 700; color: var(--navy); font-size: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+"; font-size: 22px; color: var(--orange); font-weight: 700; line-height: 1;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { padding-bottom: 18px; color: var(--muted); font-size: 15px; border-top: 1px solid #f1f5f9; padding-top: 12px; }
+
+    /* Контакти */
     .contact-box {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 32px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 34px; box-shadow: var(--shadow-md);
     }
     label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
     input, textarea {
-      width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px;
-      font-size: 15px; margin-bottom: 14px; font-family: inherit;
+      width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 15px; margin-bottom: 14px; font-family: inherit; transition: border-color 0.2s;
     }
+    input:focus, textarea:focus { outline: none; border-color: var(--orange); }
     .status { margin-top: 10px; font-size: 14px; font-weight: 600; }
     .contact-link { color: var(--navy); font-weight: 700; text-decoration: none; }
     .contact-link:hover { color: var(--orange-hover); }
-    .messenger-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .messenger-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .messenger-row a { padding: 11px 16px; font-size: 14px; }
 
-    footer { background: var(--navy-dark); color: #94a3b8; padding: 28px 0; text-align: center; font-size: 14px; }
+    /* Плаваюча кнопка зв'язку */
+    .fab-wrap {
+      position: fixed; right: 18px; bottom: 18px; z-index: 60;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .fab-menu {
+      display: none; flex-direction: column; gap: 8px; align-items: flex-end;
+    }
+    .fab-menu.open { display: flex; }
+    .fab-menu a {
+      padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      color: #fff; text-decoration: none; box-shadow: var(--shadow-md);
+    }
+    .fab-call { background: var(--navy); }
+    .fab-btn {
+      background: var(--orange); color: #fff; border: none; cursor: pointer;
+      width: 54px; height: 54px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.45);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .fab-btn:hover { background: var(--orange-hover); transform: scale(1.05); }
 
-    @media (max-width: 860px) {
+    footer { background: var(--navy-dark); color: #94a3b8; padding: 30px 0; text-align: center; font-size: 14px; }
+
+    @media (max-width: 900px) {
       .nav-links { display: none; }
     }
     @media (max-width: 520px) {
       .header-actions .btn-tg,
       .header-actions .btn-vb { padding: 8px 9px; font-size: 12px; }
+      .hero { padding: 72px 0 64px; }
+      .contact-box { padding: 24px 20px; }
     }
   </style>
 </head>
@@ -172,8 +257,10 @@
       </a>
       <ul class="nav-links">
         <li><a href="#services">Послуги</a></li>
+        <li><a href="#trust">Переваги</a></li>
         <li><a href="#portfolio">Дизайни</a></li>
         <li><a href="#process">25 етапів</a></li>
+        <li><a href="#faq">Питання</a></li>
         <li><a href="#contact">Контакти</a></li>
       </ul>
       <div class="header-actions">
@@ -186,75 +273,127 @@
 
   <section class="hero">
     <div class="container">
-      <span class="badge">Бородянка та Бучанський район</span>
+      <span class="hero-tag">Бородянка та Бучанський район</span>
       <h1>Ваш ремонт розпочинається тут</h1>
-      <p>Комплексний ремонт квартир і будинків, технічні проєкти та прозора організація робіт — від заміру до здачі об’єкта.</p>
+      <p>Ремонт квартир і будинків під ключ, технічні проєкти та постачання матеріалів. Працюємо за зрозумілим кошторисом і чіткою послідовністю із 25 етапів.</p>
       <div class="hero-actions">
-        <a class="btn" href="#contact">Розрахувати ремонт</a>
+        <a class="btn" href="#contact">Замовити замір і розрахунок</a>
         <a class="btn-outline" href="tel:+380687471772">068 747 17 72</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><strong>25 етапів</strong><span>прозора система робіт без хаосу</span></div>
+        <div class="metric"><strong>Договір</strong><span>фіксовані умови та контроль бюджету</span></div>
+        <div class="metric"><strong>Матеріали</strong><span>підбір і доставка під ваш об’єкт</span></div>
       </div>
     </div>
   </section>
 
   <section id="services">
     <div class="container">
-      <h2>Послуги</h2>
-      <p class="section-sub">Оберіть формат під ваш об’єкт — підкажемо оптимальне рішення без зайвих витрат.</p>
+      <span class="eyebrow">Що ми робимо</span>
+      <h2>Послуги під ключ</h2>
+      <p class="section-sub">Оберіть формат під ваш об’єкт — підкажемо оптимальне рішення без зайвих витрат та переробок.</p>
       <div class="grid-3">
         <div class="card">
           <span class="badge">01</span>
           <h3>Технічний проєкт</h3>
-          <p>Обміри, плани демонтажу та монтажу, розкладка електрики, сантехніки й матеріалів для точного кошторису.</p>
+          <p>Обміри приміщень, плани демонтажу та монтажу, схеми електрики, сантехніки й розкладка матеріалів для точного кошторису ще до старту робіт.</p>
         </div>
         <div class="card">
           <span class="badge">02</span>
           <h3>Ремонт під ключ</h3>
-          <p>Повний цикл оздоблювальних і монтажних робіт у квартирах, таунхаусах та приватних будинках.</p>
+          <p>Повний цикл чорнових, інженерних та чистових робіт у квартирах, таунхаусах і приватних будинках із контролем якості на кожному етапі.</p>
         </div>
         <div class="card">
           <span class="badge">03</span>
           <h3>Постачання матеріалів</h3>
-          <p>Підбір і доставка чорнових та чистових матеріалів напряму від перевірених постачальників.</p>
+          <p>Комплектація об’єкта чорновими та чистовими матеріалами від перевірених постачальників — економія вашого часу та логістики.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="portfolio" style="background:#eef2f7;">
+  <section id="trust" class="section-alt">
     <div class="container">
+      <span class="eyebrow">Наші стандарти</span>
+      <h2>Чому обирають Точку Ремонту</h2>
+      <p class="section-sub">Беремо на себе організацію процесів, щоб ремонт не перетворився на нескінченне будівництво.</p>
+      <div class="grid-4">
+        <div class="trust-card">
+          <h3>Місцева команда</h3>
+          <p>Працюємо по Бородянці та Бучанському району — оперативний виїзд на замір і постійний контроль об’єкта.</p>
+        </div>
+        <div class="trust-card">
+          <h3>Чіткий кошторис</h3>
+          <p>Рахуємо роботи й матеріали на основі технічного проєкту, щоб ви наперед розуміли реальний бюджет.</p>
+        </div>
+        <div class="trust-card">
+          <h3>Офіційна співпраця</h3>
+          <p>Зрозумілі умови оплати та договір із поетапною здачею виконаних робіт.</p>
+        </div>
+        <div class="trust-card">
+          <h3>Один відповідальний</h3>
+          <p>Вам не потрібно окремо шукати електрика, сантехніка, плиточника та маляра — ми координуємо все самі.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="container">
+      <span class="eyebrow">Орієнтири стилю</span>
       <h2>Приклади дизайнів, які ми виконуємо</h2>
-      <p class="section-sub">Референси інтер’єрних рішень та планувань, які можемо реалізувати під ваш об’єкт.</p>
+      <p class="section-sub">Референси сучасних інтер’єрних рішень і планувань, які можемо адаптувати та реалізувати під ваш об’єкт.</p>
       <div class="portfolio-grid">
         <div class="work-item">
-          <img src="2eed1e14-77ce-4719-b925-4b1eaa318c4c.webp" alt="Приклад дизайну 1" />
-          <div class="caption">Дизайн-рішення 1</div>
+          <img src="2eed1e14-77ce-4719-b925-4b1eaa318c4c.webp" alt="Сучасна кухня-вітальня" />
+          <div class="work-meta">
+            <div class="caption">Сучасна кухня-вітальня</div>
+            <span>Реалізація під ключ за технічним проєктом</span>
+          </div>
         </div>
         <div class="work-item">
-          <img src="8fc5bf79-ba78-4b0e-ba54-e888f59d46c9.webp" alt="Приклад дизайну 2" />
-          <div class="caption">Дизайн-рішення 2</div>
+          <img src="8fc5bf79-ba78-4b0e-ba54-e888f59d46c9.webp" alt="Світла житлова зона" />
+          <div class="work-meta">
+            <div class="caption">Світлий інтер’єр у стилі мінімалізм</div>
+            <span>Чисті лінії, приховані підсвітки та практичні матеріали</span>
+          </div>
         </div>
         <div class="work-item">
-          <img src="297d8f43-8d63-4fc9-a3a8-2f96b7106333.webp" alt="Приклад дизайну 3" />
-          <div class="caption">Дизайн-рішення 3</div>
+          <img src="297d8f43-8d63-4fc9-a3a8-2f96b7106333.webp" alt="Спальня або зона відпочинку" />
+          <div class="work-meta">
+            <div class="caption">Затишна зона відпочинку</div>
+            <span>Продумана електрика, освітлення та акустика</span>
+          </div>
         </div>
         <div class="work-item">
-          <img src="b75b8acf-b6d9-4a82-b219-dc46c70f4841.webp" alt="Приклад дизайну 4" />
-          <div class="caption">Дизайн-рішення 4</div>
+          <img src="b75b8acf-b6d9-4a82-b219-dc46c70f4841.webp" alt="Сучасний санвузол" />
+          <div class="work-meta">
+            <div class="caption">Функціональний санвузол</div>
+            <span>Інсталяції, плитка великого формату, приховані ревізії</span>
+          </div>
         </div>
         <div class="work-item">
-          <img src="d4d44ad0-2491-4ece-9239-14337f893950.webp" alt="Приклад дизайну 5" />
-          <div class="caption">Дизайн-рішення 5</div>
+          <img src="d4d44ad0-2491-4ece-9239-14337f893950.webp" alt="Кухонний простір" />
+          <div class="work-meta">
+            <div class="caption">Продумана кухня та обідня зона</div>
+            <span>Точні виводи під техніку та вбудовані меблі</span>
+          </div>
         </div>
         <div class="work-item">
-          <img src="d65d027b-ca3a-4d07-b760-3a9db7f05c50.webp" alt="Приклад дизайну 6" />
-          <div class="caption">Дизайн-рішення 6</div>
+          <img src="d65d027b-ca3a-4d07-b760-3a9db7f05c50.webp" alt="Інтер’єр коридору або вітальні" />
+          <div class="work-meta">
+            <div class="caption">Комплексне планування квартири</div>
+            <span>Єдина стилістика та логіка всіх приміщень</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="process">
+  <section id="process" class="section-alt">
     <div class="container">
+      <span class="eyebrow">Технологія робіт</span>
       <h2>Етапи робіт — 25 кроків до готового об’єкта</h2>
       <p class="section-sub">Чітка послідовність процесів дозволяє уникнути переробок і тримати бюджет під контролем.</p>
 
@@ -305,12 +444,43 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="faq">
+    <div class="container">
+      <span class="eyebrow">Відповіді на головне</span>
+      <h2>Часті питання</h2>
+      <p class="section-sub">Коротко про те, що найчастіше запитують перед початком ремонту.</p>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Як розраховується вартість ремонту?</summary>
+          <p>Після огляду та замірів об’єкта ми складаємо технічний проєкт і детальний кошторис по роботах та матеріалах. Ціна залежить від площі, стану приміщення та обраних рішень.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Чи можна розпочати без повного дизайн-проєкту?</summary>
+          <p>Так. Для якісного й точного ремонту достатньо нашого технічного проєкту (плани електрики, сантехніки, перепланування та прив’язок). За бажанням можемо реалізувати і готовий дизайн-проєкт від вашого дизайнера.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Як відбувається оплата робіт?</summary>
+          <p>Оплата проводиться поетапно за фактом виконання узгоджених блоків робіт згідно з договором. Це прозоро та зручно для обох сторін.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Чи допомагаєте ви із закупівлею та доставкою матеріалів?</summary>
+          <p>Так, ми працюємо з перевіреними постачальниками чорнових і чистових матеріалів, тож беремо підбір і логістику на себе або погоджуємо позиції разом із вами.</p>
+        </details>
+        <details class="faq-item">
+          <summary>У яких населених пунктах ви працюєте?</summary>
+          <p>Базуємося в Бородянці та працюємо по всьому Бучанському району.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-alt">
     <div class="container">
       <div class="contact-box">
         <div>
+          <span class="eyebrow">Безкоштовна консультація</span>
           <h2>Залишити заявку</h2>
-          <p class="section-sub" style="margin-bottom:20px;">Заповніть форму — зв’яжемося з вами та підкажемо наступний крок.</p>
+          <p class="section-sub" style="margin-bottom:20px;">Заповніть форму — зв’яжемося з вами, уточнимо деталі та підкажемо наступний крок.</p>
           <form id="leadForm">
             <input type="hidden" name="access_key" value="a44a5ed5-c957-458c-95a0-c4a2a75e93fb" />
             <input type="hidden" name="subject" value="Нова заявка з сайту Точка Ремонту" />
@@ -322,7 +492,7 @@
             <input id="phone" name="phone" type="text" required placeholder="+380687471772" />
 
             <label for="message">Коротко про об’єкт</label>
-            <textarea id="message" name="message" rows="3" placeholder="Наприклад: 2-кімнатна квартира, потрібен технічний проєкт"></textarea>
+            <textarea id="message" name="message" rows="3" placeholder="Наприклад: 2-кімнатна квартира, потрібен технічний проєкт і ремонт під ключ"></textarea>
 
             <button class="btn" type="submit">Надіслати заявку</button>
             <div class="status" id="formStatus"></div>
@@ -331,7 +501,7 @@
 
         <div>
           <h3>Контакти</h3>
-          <p style="margin-top:12px; color:var(--muted);">
+          <p style="margin-top:14px; color:var(--muted); font-size:15px; line-height:1.9;">
             <strong>Локація:</strong> Бородянка, Бучанський район<br />
             <strong>Телефон:</strong> <a class="contact-link" href="tel:+380687471772">068 747 17 72</a><br />
             <strong>Месенджери:</strong> Telegram / Viber за номером телефону
@@ -349,8 +519,24 @@
     <div class="container">© <span id="year"></span> Точка Ремонту. Усі права захищено.</div>
   </footer>
 
+  <!-- Плаваюча кнопка зв'язку -->
+  <div class="fab-wrap">
+    <div class="fab-menu" id="fabMenu">
+      <a class="fab-call" href="tel:+380687471772">Зателефонувати</a>
+      <a class="btn-tg" href="https://t.me/+380687471772" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn-vb" href="viber://chat?number=%2B380687471772">Viber</a>
+    </div>
+    <button class="fab-btn" id="fabToggle" type="button" aria-label="Зв’язатися з нами">Зв’язок</button>
+  </div>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const fabToggle = document.getElementById("fabToggle");
+    const fabMenu = document.getElementById("fabMenu");
+    fabToggle.addEventListener("click", () => {
+      fabMenu.classList.toggle("open");
+    });
 
     const form = document.getElementById("leadForm");
     const statusEl = document.getElementById("formStatus");
