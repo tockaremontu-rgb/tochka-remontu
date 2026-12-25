@@ -29,23 +29,23 @@
     }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Шапка — значок точки на мапі замість логотипа */
+    /* Шапка — збільшений логотип */
     header {
       position: sticky; top: 0; z-index: 50;
       background: rgba(8, 19, 34, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 16px; }
-    .brand-pin {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 44px; height: 44px; border-radius: 12px;
-      background: rgba(249, 115, 22, 0.16);
-      border: 1px solid rgba(249, 115, 22, 0.45);
-      color: var(--orange); text-decoration: none;
-      transition: transform 0.2s, background 0.2s;
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 82px; gap: 16px; }
+    .brand { display: flex; align-items: center; text-decoration: none; }
+    .brand img {
+      height: 60px; width: auto; max-width: 200px;
+      border-radius: 10px; object-fit: contain;
+      background: #ffffff; padding: 2px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s;
     }
-    .brand-pin:hover { background: var(--orange); color: #fff; transform: scale(1.06); }
+    .brand img:hover { transform: scale(1.03); }
     .nav-links { display: flex; gap: 20px; list-style: none; }
     .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--orange); }
@@ -65,7 +65,7 @@
     .btn-vb { background: #7c3aed; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
     .btn-vb:hover { background: #6d28d9; }
 
-    /* Головний екран (Hero) */
+    /* Головний екран (Hero) — значок точки на мапі */
     .hero {
       position: relative;
       background:
@@ -105,24 +105,34 @@
     .metric strong { display: block; font-size: 21px; color: var(--orange); line-height: 1.2; }
     .metric span { font-size: 13px; color: #cbd5e1; }
 
-    .hero-logo-card {
-      background: rgba(255, 255, 255, 0.08);
+    /* Велика точка на мапі в Hero */
+    .hero-pin-card {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 22px;
-      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 44px 28px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
     }
-    .hero-logo-card img {
-      width: 100%; max-width: 300px; height: auto;
-      border-radius: 14px; display: block; margin: 0 auto 14px;
-      background: #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    .pin-circle {
+      width: 170px; height: 170px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.28) 0%, rgba(249, 115, 22, 0.05) 70%);
+      border: 1.5px solid rgba(249, 115, 22, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 0 40px rgba(249, 115, 22, 0.22);
     }
-    .hero-logo-caption {
-      font-size: 13px; color: #fed7aa; font-weight: 600;
-      letter-spacing: 0.04em; text-transform: uppercase;
+    .pin-circle svg {
+      width: 96px; height: 96px;
+      color: var(--orange);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4));
+    }
+    .hero-pin-caption {
+      font-size: 13px; color: #fed7aa; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
     }
 
     /* Секції */
@@ -194,7 +204,6 @@
     .bento-card.wide { grid-column: span 7; min-height: 310px; }
     .bento-card.narrow { grid-column: span 5; min-height: 310px; }
     .bento-card.third { grid-column: span 4; }
-    .bento-card.full { grid-column: span 12; min-height: 260px; }
     .bento-card img {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; transition: transform 0.4s;
@@ -213,7 +222,6 @@
     .bento-overlay h3 { font-size: 19px; line-height: 1.25; margin-bottom: 4px; color: #fff; }
     .bento-overlay p { font-size: 13px; color: #e2e8f0; }
 
-    /* Панель реальних фото — ПРИХОВАНА за замовчуванням */
     .hidden-panel { display: none; }
     .real-empty {
       background: #fff; border: 1.5px dashed #cbd5e1; border-radius: 16px;
@@ -304,15 +312,17 @@
     @media (max-width: 960px) {
       .nav-links { display: none; }
       .hero-grid { grid-template-columns: 1fr; }
-      .hero-logo-card { max-width: 340px; }
+      .hero-pin-card { max-width: 320px; padding: 32px 20px; }
       .bento-card.wide, .bento-card.narrow, .bento-card.third { grid-column: span 6; }
     }
     @media (max-width: 600px) {
-      .nav { height: 70px; }
+      .nav { height: 74px; }
+      .brand img { height: 50px; }
       .header-actions .btn-tg, .header-actions .btn-vb { padding: 7px 9px; font-size: 12px; }
       .hero { padding: 56px 0 60px; }
-      .hero-logo-card { max-width: 280px; padding: 18px; }
-      .bento-card.wide, .bento-card.narrow, .bento-card.third, .bento-card.full { grid-column: span 12; min-height: 240px; }
+      .pin-circle { width: 136px; height: 136px; }
+      .pin-circle svg { width: 76px; height: 76px; }
+      .bento-card.wide, .bento-card.narrow, .bento-card.third { grid-column: span 12; min-height: 240px; }
       .contact-box { padding: 24px 20px; }
     }
   </style>
@@ -321,11 +331,9 @@
 
   <header>
     <div class="container nav">
-      <!-- Значок точки на мапі замість логотипа -->
-      <a class="brand-pin" href="#" aria-label="Точка Ремонту — на головну" title="Точка Ремонту">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
-        </svg>
+      <!-- Повернуто логотип у шапку -->
+      <a class="brand" href="#" aria-label="Точка Ремонту — на головну">
+        <img src="logo.jpg" alt="Точка Ремонту" />
       </a>
       <ul class="nav-links">
         <li><a href="#services">Послуги</a></li>
@@ -360,9 +368,14 @@
         </div>
       </div>
 
-      <div class="hero-logo-card">
-        <img src="logo.jpg" alt="Логотип Точка Ремонту" />
-        <div class="hero-logo-caption">Точка Ремонту • Під ключ</div>
+      <!-- Значок точки на мапі замість логотипа -->
+      <div class="hero-pin-card">
+        <div class="pin-circle">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+        </div>
+        <div class="hero-pin-caption">Бородянка • Бучанський район</div>
       </div>
     </div>
   </section>
@@ -433,14 +446,13 @@
         </div>
       </div>
 
-      <!-- Видима вкладка: Дизайни -->
       <div id="tab-designs" class="bento-grid">
         <div class="bento-card wide">
-          <img src="design-1.jpg" alt="Кухня-їдальня у стилі скандинавський лофт" />
+          <img src="design-2.jpg" alt="Вітальня у стилі Japandi" />
           <div class="bento-overlay">
-            <span class="bento-pill">Скандинавський лофт</span>
-            <h3>Кухня-їдальня з дерев’яними балками</h3>
-            <p>Матові графітові фасади, натуральний дуб, теракотові акценти та панорамне світло</p>
+            <span class="bento-pill">Japandi мінімалізм</span>
+            <h3>Вітальня в теплих природних тонах</h3>
+            <p>Натуральний дуб, світла декоративна штукатурка, лляний текстиль і м’яке світло</p>
           </div>
         </div>
 
@@ -481,7 +493,6 @@
         </div>
       </div>
 
-      <!-- Прихована вкладка: відкривається ТІЛЬКИ при натисканні кнопки "Реальні фото" -->
       <div id="tab-real" class="hidden-panel">
         <div class="real-empty">
           <h3 style="color:var(--navy); margin-bottom:8px;">Розділ із реальними фото об’єктів</h3>
@@ -638,7 +649,6 @@
       fabMenu.classList.toggle("open");
     });
 
-    // Перемикання вкладок (Реальні фото сховані до натискання кнопки)
     const tabBtns = document.querySelectorAll(".tab-btn");
     const designsPanel = document.getElementById("tab-designs");
     const realPanel = document.getElementById("tab-real");
@@ -656,7 +666,6 @@
       });
     });
 
-    // Відправка форми
     const form = document.getElementById("leadForm");
     const statusEl = document.getElementById("formStatus");
     form.addEventListener("submit", async (e) => {
