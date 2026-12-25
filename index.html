@@ -29,24 +29,23 @@
     }
     .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Шапка — тільки збільшений логотип без тексту */
+    /* Шапка — значок точки на мапі замість логотипа */
     header {
       position: sticky; top: 0; z-index: 50;
       background: rgba(8, 19, 34, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 82px; gap: 16px; }
-    .brand { display: flex; align-items: center; text-decoration: none; }
-    .brand img {
-      height: 60px; width: auto; max-width: 200px;
-      border-radius: 10px; object-fit: contain;
-      background: #ffffff;
-      padding: 2px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s;
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 16px; }
+    .brand-pin {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: var(--orange); text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
     }
-    .brand img:hover { transform: scale(1.03); }
+    .brand-pin:hover { background: var(--orange); color: #fff; transform: scale(1.06); }
     .nav-links { display: flex; gap: 20px; list-style: none; }
     .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--orange); }
@@ -66,7 +65,7 @@
     .btn-vb { background: #7c3aed; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
     .btn-vb:hover { background: #6d28d9; }
 
-    /* Головний екран (Hero) з великим логотипом */
+    /* Головний екран (Hero) */
     .hero {
       position: relative;
       background:
@@ -106,7 +105,6 @@
     .metric strong { display: block; font-size: 21px; color: var(--orange); line-height: 1.2; }
     .metric span { font-size: 13px; color: #cbd5e1; }
 
-    /* Вітрина логотипа в Hero */
     .hero-logo-card {
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(12px);
@@ -117,34 +115,14 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
       position: relative;
     }
-    .hero-logo-card::before {
-      content: "";
-      position: absolute;
-      inset: -2px;
-      border-radius: 23px;
-      padding: 2px;
-      background: linear-gradient(135deg, rgba(249,115,22,0.85), rgba(255,255,255,0.15), rgba(249,115,22,0.45));
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-    }
     .hero-logo-card img {
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      border-radius: 14px;
-      display: block;
-      margin: 0 auto 14px;
-      background: #fff;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      width: 100%; max-width: 300px; height: auto;
+      border-radius: 14px; display: block; margin: 0 auto 14px;
+      background: #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     }
     .hero-logo-caption {
-      font-size: 13px;
-      color: #fed7aa;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 13px; color: #fed7aa; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
     }
 
     /* Секції */
@@ -156,14 +134,19 @@
     }
     h2 { font-size: clamp(25px, 3.6vw, 36px); color: var(--navy); margin-bottom: 12px; line-height: 1.2; }
     .section-sub { color: var(--muted); margin-bottom: 32px; max-width: 720px; font-size: 16px; }
+    .subtle-note {
+      font-size: 12px;
+      color: rgba(100, 116, 139, 0.72);
+      font-style: italic;
+      margin-top: 6px;
+    }
 
     /* Послуги та Чому обирають нас */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 26px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 14px; padding: 26px; box-shadow: var(--shadow-sm);
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
     .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
@@ -176,89 +159,66 @@
     }
     .trust-card {
       background: var(--card); border: 1px solid var(--border);
-      border-left: 4px solid var(--orange);
-      border-radius: 12px; padding: 22px;
+      border-left: 4px solid var(--orange); border-radius: 12px; padding: 22px;
       box-shadow: var(--shadow-sm);
     }
     .trust-card h3 { font-size: 17px; color: var(--navy); margin-bottom: 6px; }
     .trust-card p { font-size: 14px; color: var(--muted); }
 
-    /* Нова вітрина робіт (Bento-сітка з фільтром) */
+    /* Вітрина робіт + прихована вкладка "Реальні фото" */
     .showcase-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 28px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-end; gap: 20px; margin-bottom: 24px;
     }
     .showcase-head .section-sub { margin-bottom: 0; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn {
-      border: 1.5px solid #cbd5e1;
-      background: #fff;
-      color: var(--navy);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tab-btn {
+      border: 1.5px solid #cbd5e1; background: #fff; color: var(--navy);
+      padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
     }
-    .filter-btn:hover { border-color: var(--orange); color: var(--orange-hover); }
-    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-btn:hover { border-color: var(--orange); color: var(--orange-hover); }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .tab-btn.real-btn { border-color: var(--orange); color: var(--orange-hover); }
+    .tab-btn.real-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); }
 
     .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px;
     }
     .bento-card {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      min-height: 270px;
-      box-shadow: var(--shadow-sm);
-      background: var(--navy-dark);
+      position: relative; border-radius: 16px; overflow: hidden;
+      min-height: 270px; box-shadow: var(--shadow-sm); background: var(--navy-dark);
       transition: transform 0.25s, box-shadow 0.25s;
     }
     .bento-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .bento-card.wide { grid-column: span 7; min-height: 310px; }
     .bento-card.narrow { grid-column: span 5; min-height: 310px; }
     .bento-card.third { grid-column: span 4; }
-    .bento-card.hidden { display: none; }
-
+    .bento-card.full { grid-column: span 12; min-height: 260px; }
     .bento-card img {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: transform 0.4s;
     }
     .bento-card:hover img { transform: scale(1.05); }
     .bento-overlay {
       position: absolute; inset: 0;
       background: linear-gradient(180deg, rgba(8,19,34,0.08) 25%, rgba(8,19,34,0.86) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 22px;
-      color: #fff;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 22px; color: #fff;
     }
     .bento-pill {
-      align-self: flex-start;
-      background: var(--orange);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      align-self: flex-start; background: var(--orange); color: #fff;
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
     }
-    .bento-pill.dark { background: rgba(15, 36, 62, 0.92); border: 1px solid rgba(255,255,255,0.28); }
     .bento-overlay h3 { font-size: 19px; line-height: 1.25; margin-bottom: 4px; color: #fff; }
     .bento-overlay p { font-size: 13px; color: #e2e8f0; }
+
+    /* Панель реальних фото — ПРИХОВАНА за замовчуванням */
+    .hidden-panel { display: none; }
+    .real-empty {
+      background: #fff; border: 1.5px dashed #cbd5e1; border-radius: 16px;
+      padding: 40px 24px; text-align: center; color: var(--muted);
+    }
 
     /* 25 етапів */
     .phases-grid {
@@ -266,8 +226,7 @@
     }
     .phase-card {
       background: var(--card); border: 1px solid var(--border);
-      border-top: 4px solid var(--navy); border-radius: 14px; padding: 24px;
-      box-shadow: var(--shadow-sm);
+      border-top: 4px solid var(--navy); border-radius: 14px; padding: 24px; box-shadow: var(--shadow-sm);
     }
     .phase-card.accent { border-top-color: var(--orange); }
     .phase-title {
@@ -299,9 +258,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after {
-      content: "+"; font-size: 22px; color: var(--orange); font-weight: 700; line-height: 1;
-    }
+    .faq-item summary::after { content: "+"; font-size: 22px; color: var(--orange); font-weight: 700; line-height: 1; }
     .faq-item[open] summary::after { content: "−"; }
     .faq-item p { padding-bottom: 18px; color: var(--muted); font-size: 15px; border-top: 1px solid #f1f5f9; padding-top: 12px; }
 
@@ -323,7 +280,6 @@
     .messenger-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .messenger-row a { padding: 11px 16px; font-size: 14px; }
 
-    /* Плаваюча кнопка зв'язку */
     .fab-wrap {
       position: fixed; right: 18px; bottom: 18px; z-index: 60;
       display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
@@ -347,17 +303,16 @@
 
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .hero-grid { grid-template-columns: 1fr; text-align: left; }
+      .hero-grid { grid-template-columns: 1fr; }
       .hero-logo-card { max-width: 340px; }
       .bento-card.wide, .bento-card.narrow, .bento-card.third { grid-column: span 6; }
     }
     @media (max-width: 600px) {
-      .nav { height: 74px; }
-      .brand img { height: 50px; }
+      .nav { height: 70px; }
       .header-actions .btn-tg, .header-actions .btn-vb { padding: 7px 9px; font-size: 12px; }
       .hero { padding: 56px 0 60px; }
       .hero-logo-card { max-width: 280px; padding: 18px; }
-      .bento-card.wide, .bento-card.narrow, .bento-card.third { grid-column: span 12; min-height: 240px; }
+      .bento-card.wide, .bento-card.narrow, .bento-card.third, .bento-card.full { grid-column: span 12; min-height: 240px; }
       .contact-box { padding: 24px 20px; }
     }
   </style>
@@ -366,13 +321,16 @@
 
   <header>
     <div class="container nav">
-      <a class="brand" href="#" aria-label="Точка Ремонту — на головну">
-        <img src="logo.jpg" alt="Точка Ремонту" />
+      <!-- Значок точки на мапі замість логотипа -->
+      <a class="brand-pin" href="#" aria-label="Точка Ремонту — на головну" title="Точка Ремонту">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
       </a>
       <ul class="nav-links">
         <li><a href="#services">Послуги</a></li>
         <li><a href="#trust">Переваги</a></li>
-        <li><a href="#portfolio">Вітрина робіт</a></li>
+        <li><a href="#portfolio">Дизайни</a></li>
         <li><a href="#process">25 етапів</a></li>
         <li><a href="#faq">Питання</a></li>
         <li><a href="#contact">Контакти</a></li>
@@ -465,69 +423,70 @@
       <div class="showcase-head">
         <div>
           <span class="eyebrow">Формати та стиль</span>
-          <h2>Від чорнового етапу до готового інтер’єру</h2>
-          <p class="section-sub">Перемикайте фільтр, щоб подивитися як приклади готових рішень, так і реальний процес організації робіт.</p>
+          <h2>Приклади дизайнів, які ми виконуємо</h2>
+          <p class="section-sub">Різноманітні стилістичні рішення, які адаптуємо під планування та бюджет вашого об’єкта.</p>
+          <p class="subtle-note">наш сайт на доопрацюванні, тому фото з’являться згодом</p>
         </div>
-        <div class="filter-bar">
-          <button class="filter-btn active" type="button" data-filter="all">Усі</button>
-          <button class="filter-btn" type="button" data-filter="interior">Готові інтер’єри</button>
-          <button class="filter-btn" type="button" data-filter="process">Процес робіт</button>
+        <div class="tab-bar">
+          <button class="tab-btn active" type="button" data-tab="designs">Дизайн-рішення</button>
+          <button class="tab-btn real-btn" type="button" data-tab="real">Реальні фото</button>
         </div>
       </div>
 
-      <div class="bento-grid">
-        <div class="bento-card wide" data-cat="interior">
+      <!-- Видима вкладка: Дизайни -->
+      <div id="tab-designs" class="bento-grid">
+        <div class="bento-card wide">
+          <img src="design-1.jpg" alt="Кухня-їдальня у стилі скандинавський лофт" />
+          <div class="bento-overlay">
+            <span class="bento-pill">Скандинавський лофт</span>
+            <h3>Кухня-їдальня з дерев’яними балками</h3>
+            <p>Матові графітові фасади, натуральний дуб, теракотові акценти та панорамне світло</p>
+          </div>
+        </div>
+
+        <div class="bento-card narrow">
           <img src="2eed1e14-77ce-4719-b925-4b1eaa318c4c.webp" alt="Сучасний санвузол під ключ" />
           <div class="bento-overlay">
-            <span class="bento-pill">Готовий інтер’єр</span>
+            <span class="bento-pill">Санвузол</span>
             <h3>Санвузол під ключ</h3>
-            <p>Інсталяції, підсвітка дзеркала, скляна душова зона та точний монтаж плитки</p>
+            <p>Інсталяції, підсвітка дзеркала та точний монтаж плитки</p>
           </div>
         </div>
 
-        <div class="bento-card narrow" data-cat="process">
-          <img src="8fc5bf79-ba78-4b0e-ba54-e888f59d46c9.webp" alt="Монтаж гіпсокартону та штукатурка на об’єкті" />
-          <div class="bento-overlay">
-            <span class="bento-pill dark">Процес робіт</span>
-            <h3>Організована робота майстрів</h3>
-            <p>Чіткий графік, чистий об’єкт і контроль кожного чорнового етапу</p>
-          </div>
-        </div>
-
-        <div class="bento-card third" data-cat="interior">
+        <div class="bento-card third">
           <img src="297d8f43-8d63-4fc9-a3a8-2f96b7106333.webp" alt="Світла вітальня" />
           <div class="bento-overlay">
-            <span class="bento-pill">Готовий інтер’єр</span>
-            <h3>Світла вітальня</h3>
-            <p>Гармонійний простір, електрика та освітлення</p>
+            <span class="bento-pill">Вітальня</span>
+            <h3>Світла житлова зона</h3>
+            <p>Продумана електрика та сценарії освітлення</p>
           </div>
         </div>
 
-        <div class="bento-card third" data-cat="interior">
-          <img src="b75b8acf-b6d9-4a82-b219-dc46c70f4841.webp" alt="Сучасне дизайнерське рішення" />
+        <div class="bento-card third">
+          <img src="b75b8acf-b6d9-4a82-b219-dc46c70f4841.webp" alt="Сучасний інтер’єр" />
           <div class="bento-overlay">
-            <span class="bento-pill">Готовий інтер’єр</span>
+            <span class="bento-pill">Інтер’єр</span>
             <h3>Продумана ергономіка</h3>
             <p>Практичні матеріали та акуратні примикання</p>
           </div>
         </div>
 
-        <div class="bento-card third" data-cat="interior">
-          <img src="d4d44ad0-2491-4ece-9239-14337f893950.webp" alt="Інтер’єр під ключ" />
+        <div class="bento-card third">
+          <img src="d4d44ad0-2491-4ece-9239-14337f893950.webp" alt="Комплексний інтер’єр" />
           <div class="bento-overlay">
-            <span class="bento-pill">Готовий інтер’єр</span>
+            <span class="bento-pill">Під ключ</span>
             <h3>Єдина стилістика житла</h3>
-            <p>Комплексна реалізація за технічним проєктом</p>
+            <p>Реалізація за технічним проєктом</p>
           </div>
         </div>
+      </div>
 
-        <div class="bento-card wide" data-cat="interior" style="grid-column: span 12; min-height: 250px;">
-          <img src="d65d027b-ca3a-4d07-b760-3a9db7f05c50.webp" alt="Комплексне рішення інтер’єру" />
-          <div class="bento-overlay">
-            <span class="bento-pill">Готовий інтер’єр</span>
-            <h3>Простір, готовий до життя</h3>
-            <p>Від першого заміру до фінального клінінгу та здачі ключів</p>
-          </div>
+      <!-- Прихована вкладка: відкривається ТІЛЬКИ при натисканні кнопки "Реальні фото" -->
+      <div id="tab-real" class="hidden-panel">
+        <div class="real-empty">
+          <h3 style="color:var(--navy); margin-bottom:8px;">Розділ із реальними фото об’єктів</h3>
+          <p>Завантажуємо нові фото зі зданих об’єктів у Бородянці та Бучанському районі.</p>
+          <p class="subtle-note" style="margin-top:10px;">наш сайт на доопрацюванні, тому фото з’являться згодом</p>
         </div>
       </div>
     </div>
@@ -661,7 +620,6 @@
     <div class="container">© <span id="year"></span> Точка Ремонту. Усі права захищено.</div>
   </footer>
 
-  <!-- Плаваюча кнопка зв'язку -->
   <div class="fab-wrap">
     <div class="fab-menu" id="fabMenu">
       <a class="fab-call" href="tel:+380687471772">Зателефонувати</a>
@@ -674,28 +632,27 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Плаваюча кнопка
     const fabToggle = document.getElementById("fabToggle");
     const fabMenu = document.getElementById("fabMenu");
     fabToggle.addEventListener("click", () => {
       fabMenu.classList.toggle("open");
     });
 
-    // Фільтр вітрини робіт
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const bentoCards = document.querySelectorAll(".bento-card");
-    filterBtns.forEach((btn) => {
+    // Перемикання вкладок (Реальні фото сховані до натискання кнопки)
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const designsPanel = document.getElementById("tab-designs");
+    const realPanel = document.getElementById("tab-real");
+    tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
+        tabBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const filter = btn.dataset.filter;
-        bentoCards.forEach((card) => {
-          if (filter === "all" || card.dataset.cat === filter) {
-            card.classList.remove("hidden");
-          } else {
-            card.classList.add("hidden");
-          }
-        });
+        if (btn.dataset.tab === "real") {
+          designsPanel.style.display = "none";
+          realPanel.classList.remove("hidden-panel");
+        } else {
+          designsPanel.style.display = "grid";
+          realPanel.classList.add("hidden-panel");
+        }
       });
     });
 
