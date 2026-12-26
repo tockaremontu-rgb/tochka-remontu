@@ -85,6 +85,8 @@
     .btn-tg:hover { background: #0369a1; }
     .btn-vb { background: #7c3aed; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
     .btn-vb:hover { background: #6d28d9; }
+    .btn-req { background: var(--orange); color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
+    .btn-req:hover { background: var(--orange-hover); }
 
     /* Головний екран (Hero) — значок точки на мапі */
     .hero {
@@ -505,7 +507,7 @@
     @media (max-width: 600px) {
       .nav { height: 74px; }
       .brand img { height: 50px; }
-      .header-actions .btn-tg, .header-actions .btn-vb { padding: 7px 9px; font-size: 12px; }
+      .header-actions .btn-tg, .header-actions .btn-vb, .header-actions .btn-req { padding: 7px 9px; font-size: 12px; }
       .hero { padding: 56px 0 60px; }
       .pin-circle { width: 136px; height: 136px; }
       .pin-circle svg { width: 76px; height: 76px; }
@@ -534,7 +536,7 @@
       <div class="header-actions">
         <a class="btn-tg btn-sm" href="https://t.me/+380687471772" target="_blank" rel="noopener">Telegram</a>
         <a class="btn-vb btn-sm" href="viber://chat?number=%2B380687471772">Viber</a>
-        <a class="btn-sm" href="#contact">Заявка</a>
+        <a class="btn-req btn-sm" href="#contact">Заявка</a>
       </div>
     </div>
   </header>
@@ -619,11 +621,10 @@
 
       <div class="value-note">
         <div class="value-note-text">
-          <h3>За підсумком — не дорожче, а часто й дешевше за пошук майстрів</h3>
-          <p>Окремі бригади без проєкту нерідко призводять до переробок, простоїв і зайвих закупівель. У нас витрати виходять у ті самі межі або нижче.</p>
+          <h3>За підсумком — співпраця з нами зазвичай виходить дешевше, ніж пошук окремих майстрів</h3>
+          <p>Окремі бригади без проєкту нерідко призводять до переробок, простоїв і зайвих витрат.</p>
         </div>
         <div class="value-chips">
-          <span class="value-chip">Оптові ціни</span>
           <span class="value-chip">Менше переробок</span>
           <span class="value-chip">Без простоїв</span>
         </div>
@@ -761,7 +762,7 @@
         </details>
         <details class="faq-item">
           <summary>Чи дорожче працювати з вами, ніж наймати окремих майстрів?</summary>
-          <p>Ні — за підсумком співпраця з нами виходить у ті самі кошти, а часто й дешевше. Ви економите за рахунок оптових цін на матеріали, відсутності переробок (завдяки технічному проєкту) та чіткої координації всіх 25 етапів без простоїв.</p>
+          <p>Ні — за підсумком співпраця з нами зазвичай виходить дешевше, ніж пошук окремих майстрів. Ви економите завдяки відсутності переробок (завдяки технічному проєкту), уникненню простоїв та чіткій координації всіх 25 етапів.</p>
         </details>
         <details class="faq-item">
           <summary>Чи можна розпочати без повного дизайн-проєкту?</summary>
