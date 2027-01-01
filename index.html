@@ -571,8 +571,7 @@
   <section id="reviews">
     <div class="container">
       <span class="eyebrow">Досвід клієнтів</span>
-      <h2>Відгуки клієнтів</h2>
-      <p class="section-sub">Приклади того, як клієнти оцінюють роботу за технічним проєктом і поетапною здачею.</p>
+      <h2 style="margin-bottom:24px;">Відгуки клієнтів</h2>
       <div class="grid-3" id="reviewsGrid">
         <article class="review-card">
           <div>
@@ -607,8 +606,7 @@
       </div>
 
       <div class="review-form-box">
-        <h3 style="color:var(--navy);font-size:20px;margin-bottom:6px;">Залишити відгук</h3>
-        <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">Відгук надійде на перевірку та після модерації з’явиться для всіх відвідувачів.</p>
+        <h3 style="color:var(--navy);font-size:20px;margin-bottom:18px;">Залишити відгук</h3>
         <form id="reviewForm">
           <input type="hidden" name="access_key" value="a44a5ed5-c957-458c-95a0-c4a2a75e93fb" />
           <input type="hidden" name="subject" value="Новий відгук з сайту Точка Ремонту" />
@@ -636,7 +634,6 @@
           <div class="status" id="reviewStatus"></div>
         </form>
       </div>
-      <p class="subtle-note" style="margin-top:14px;">Стартові картки — приклади формулювань; нові відгуки з форми з’являються у вашому браузері як чернетка до публікації в коді.</p>
     </div>
   </section>
 
@@ -879,7 +876,7 @@
             current.push(item);
             localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(current.slice(-10)));
           } catch {}
-          reviewStatus.textContent = "Дякуємо! Відгук надіслано на перевірку.";
+          reviewStatus.textContent = "Дякуємо! Відгук надіслано.";
           reviewStatus.style.color = "#15803d";
           reviewForm.reset();
         } else {
