@@ -231,31 +231,6 @@
     }
     .room-card:hover img { transform: scale(1.03); }
 
-    .bento-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(8,19,34,0.08) 28%, rgba(8,19,34,0.88) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 20px;
-      color: #fff;
-    }
-    .bento-pill {
-      align-self: flex-start;
-      background: var(--orange);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    .bento-overlay h3 { font-size: 18px; line-height: 1.25; margin-bottom: 4px; color: #fff; }
-    .bento-overlay p { font-size: 13px; color: #e2e8f0; }
-
     /* Lightbox */
     .lightbox {
       position: fixed;
@@ -501,12 +476,7 @@
 
       <div id="tab-designs" class="rooms-grid">
         <div class="room-card">
-          <img data-img="1" src="1.webp" alt="Дизайн 1" />
-          <div class="bento-overlay">
-            <span class="bento-pill">Дизайн 01</span>
-            <h3>Дизайн-рішення</h3>
-            <p>Адаптуємо під планування вашого об’єкта</p>
-          </div>
+          <img data-img="qwerty1" src="qwerty1.webp" alt="qwerty1" />
         </div>
       </div>
     </div>
@@ -701,7 +671,7 @@
     fabToggle.addEventListener("click", () => { fabMenu.classList.toggle("open"); });
 
     const extFallbacks = [".jpg", ".jpeg", ".png", ".WEBP", ".JPG", ".PNG"];
-    document.querySelectorAll("#tab-designs img[data-img]").forEach((img) => {
+    document.querySelectorAll("#portfolio img[data-img]").forEach((img) => {
       const base = img.getAttribute("data-img");
       let idx = 0;
       img.addEventListener("error", () => {
@@ -719,12 +689,10 @@
     document.querySelectorAll(".room-card").forEach((card) => {
       card.addEventListener("click", () => {
         const img = card.querySelector("img");
-        const pill = card.querySelector(".bento-pill")?.textContent || "";
-        const title = card.querySelector("h3")?.textContent || "";
         if (!img || !img.complete || img.naturalWidth === 0) return;
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = [pill, title].filter(Boolean).join(" — ");
+        lightboxCaption.textContent = img.alt || "";
         lightbox.classList.add("open");
         lightbox.setAttribute("aria-hidden", "false");
       });
