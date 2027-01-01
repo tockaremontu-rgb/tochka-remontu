@@ -208,7 +208,7 @@
 
     /* Вітрина робіт */
     .showcase-head { margin-bottom: 24px; }
-    .rooms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .rooms-grid { display: grid; grid-template-columns: minmax(0, 540px); gap: 18px; }
     .room-card {
       position: relative;
       aspect-ratio: 4 / 3;
@@ -313,7 +313,7 @@
       .nav-links { display: none; }
       .hero-grid { grid-template-columns: 1fr; }
       .hero-pin-card { max-width: 320px; padding: 32px 20px; }
-      .rooms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rooms-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 600px) {
       .nav { height: 74px; }
@@ -322,7 +322,6 @@
       .hero { padding: 56px 0 60px; }
       .pin-circle { width: 136px; height: 136px; }
       .pin-circle svg { width: 76px; height: 76px; }
-      .rooms-grid { grid-template-columns: 1fr; }
       .contact-box { padding: 24px 20px; }
     }
   </style>
@@ -476,16 +475,9 @@
       </div>
 
       <div id="tab-designs" class="rooms-grid">
-        <div class="room-card"><img data-img="19" src="19.jpg" alt="Об’єкт 19" /></div>
-        <div class="room-card"><img data-img="20" src="20.jpg" alt="Об’єкт 20" /></div>
-        <div class="room-card"><img data-img="21" src="21.jpg" alt="Об’єкт 21" /></div>
-        <div class="room-card"><img data-img="23" src="23.jpg" alt="Об’єкт 23" /></div>
-        <div class="room-card"><img data-img="24" src="24.jpg" alt="Об’єкт 24" /></div>
-        <div class="room-card"><img data-img="25" src="25.jpg" alt="Об’єкт 25" /></div>
-        <div class="room-card"><img data-img="26" src="26.jpg" alt="Об’єкт 26" /></div>
-        <div class="room-card"><img data-img="27" src="27.jpg" alt="Об’єкт 27" /></div>
-        <div class="room-card"><img data-img="28" src="28.jpg" alt="Об’єкт 28" /></div>
-        <div class="room-card"><img data-img="30" src="30.jpg" alt="Об’єкт 30" /></div>
+        <div class="room-card">
+          <img src="297d8f43-8d63-4fc9-a3a8-2f96b7106333.webp" alt="Інтер’єр вітальні" />
+        </div>
       </div>
     </div>
   </section>
@@ -677,17 +669,6 @@
     const fabToggle = document.getElementById("fabToggle");
     const fabMenu = document.getElementById("fabMenu");
     fabToggle.addEventListener("click", () => { fabMenu.classList.toggle("open"); });
-
-    const extFallbacks = [".webp", ".jpeg", ".png", ".JPG", ".WEBP", ".PNG"];
-    document.querySelectorAll("#portfolio img[data-img]").forEach((img) => {
-      const base = img.getAttribute("data-img");
-      let idx = 0;
-      img.addEventListener("error", () => {
-        if (idx < extFallbacks.length) {
-          img.src = base + extFallbacks[idx++];
-        }
-      });
-    });
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
