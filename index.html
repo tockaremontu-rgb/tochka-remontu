@@ -232,11 +232,7 @@
       transition: transform 0.4s;
     }
     .room-card:hover img { transform: scale(1.03); }
-    .gallery-actions {
-      margin-top: 22px;
-      display: flex;
-      justify-content: center;
-    }
+    .gallery-actions { margin-top: 22px; display: flex; justify-content: center; }
     .btn-secondary {
       background: var(--navy);
       color: #fff;
@@ -292,11 +288,15 @@
 
     /* Відгуки клієнтів */
     .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .review-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .review-stars { color: var(--orange); font-size: 15px; letter-spacing: 2px; }
+    .review-pending { font-size: 11px; font-weight: 700; color: var(--orange-hover); background: #fff7ed; border: 1px solid #ffedd5; padding: 3px 8px; border-radius: 999px; }
     .review-quote { color: var(--text); font-size: 15px; line-height: 1.6; }
     .review-author { border-top: 1px solid var(--border); padding-top: 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .review-author strong { color: var(--navy); font-size: 15px; }
     .review-author span { color: var(--muted); font-size: 12px; }
+    .review-form-box { margin-top: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: var(--shadow-sm); max-width: 760px; }
+    .review-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
 
     /* FAQ */
     .faq-list { display: flex; flex-direction: column; gap: 12px; max-width: 820px; }
@@ -310,8 +310,8 @@
     /* Контакти */
     .contact-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 34px; box-shadow: var(--shadow-md); }
     label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
-    input, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; margin-bottom: 14px; font-family: inherit; transition: border-color 0.2s; }
-    input:focus, textarea:focus { outline: none; border-color: var(--orange); }
+    input, textarea, select { width: 100%; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; margin-bottom: 14px; font-family: inherit; background: #fff; transition: border-color 0.2s; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--orange); }
     .status { margin-top: 10px; font-size: 14px; font-weight: 600; }
     .contact-link { color: var(--navy); font-weight: 700; text-decoration: none; }
     .contact-link:hover { color: var(--orange-hover); }
@@ -342,7 +342,7 @@
       .pin-circle { width: 136px; height: 136px; }
       .pin-circle svg { width: 76px; height: 76px; }
       .rooms-grid { grid-template-columns: 1fr; }
-      .contact-box { padding: 24px 20px; }
+      .contact-box, .review-form-box { padding: 24px 20px; }
     }
   </style>
 </head>
@@ -573,10 +573,10 @@
       <span class="eyebrow">Досвід клієнтів</span>
       <h2>Відгуки клієнтів</h2>
       <p class="section-sub">Приклади того, як клієнти оцінюють роботу за технічним проєктом і поетапною здачею.</p>
-      <div class="grid-3">
+      <div class="grid-3" id="reviewsGrid">
         <article class="review-card">
           <div>
-            <div class="review-stars" aria-label="5 із 5">★★★★★</div>
+            <div class="review-top"><div class="review-stars" aria-label="5 із 5">★★★★★</div></div>
             <p class="review-quote">«Найбільше сподобалось, що до старту робіт уже були зрозумілі всі точки електрики та сантехніки. Не довелося бігати за кожним майстром окремо.»</p>
           </div>
           <div class="review-author">
@@ -586,7 +586,7 @@
         </article>
         <article class="review-card">
           <div>
-            <div class="review-stars" aria-label="5 із 5">★★★★★</div>
+            <div class="review-top"><div class="review-stars" aria-label="5 із 5">★★★★★</div></div>
             <p class="review-quote">«Спочатку сумнівалися, чи не вийде дорожче за приватні бригади. За підсумком вклалися в план без переробок і зайвих простоїв.»</p>
           </div>
           <div class="review-author">
@@ -596,7 +596,7 @@
         </article>
         <article class="review-card">
           <div>
-            <div class="review-stars" aria-label="5 із 5">★★★★★</div>
+            <div class="review-top"><div class="review-stars" aria-label="5 із 5">★★★★★</div></div>
             <p class="review-quote">«Зручна поетапна оплата та допомога з доставкою матеріалів. На кожному кроці було видно, що зроблено і що далі.»</p>
           </div>
           <div class="review-author">
@@ -605,7 +605,38 @@
           </div>
         </article>
       </div>
-      <p class="subtle-note" style="margin-top:14px;">Приклади формулювань для старту сайту — замініть на реальні відгуки клієнтів після здачі об’єктів.</p>
+
+      <div class="review-form-box">
+        <h3 style="color:var(--navy);font-size:20px;margin-bottom:6px;">Залишити відгук</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:18px;">Відгук надійде на перевірку та після модерації з’явиться для всіх відвідувачів.</p>
+        <form id="reviewForm">
+          <input type="hidden" name="access_key" value="a44a5ed5-c957-458c-95a0-c4a2a75e93fb" />
+          <input type="hidden" name="subject" value="Новий відгук з сайту Точка Ремонту" />
+          <div class="review-form-grid">
+            <div>
+              <label for="revName">Ваше ім’я</label>
+              <input id="revName" name="name" type="text" required placeholder="Олена" />
+            </div>
+            <div>
+              <label for="revMeta">Місто або тип робіт</label>
+              <input id="revMeta" name="meta" type="text" placeholder="Бородянка • Квартира під ключ" />
+            </div>
+            <div>
+              <label for="revRating">Оцінка</label>
+              <select id="revRating" name="rating">
+                <option value="5">★★★★★ (5/5)</option>
+                <option value="4">★★★★☆ (4/5)</option>
+                <option value="3">★★★☆☆ (3/5)</option>
+              </select>
+            </div>
+          </div>
+          <label for="revText">Ваш відгук</label>
+          <textarea id="revText" name="review" rows="3" required placeholder="Поділіться враженнями від співпраці..."></textarea>
+          <button class="btn" type="submit">Надіслати відгук</button>
+          <div class="status" id="reviewStatus"></div>
+        </form>
+      </div>
+      <p class="subtle-note" style="margin-top:14px;">Стартові картки — приклади формулювань; нові відгуки з форми з’являються у вашому браузері як чернетка до публікації в коді.</p>
     </div>
   </section>
 
@@ -714,13 +745,10 @@
     function updateGalleryVisibility() {
       const cards = Array.from(galleryGrid.querySelectorAll(".room-card"));
       const visibleCards = cards.filter((card) => !card.classList.contains("is-broken"));
-
       cards.forEach((card) => card.classList.remove("is-collapsed"));
 
       if (!isGalleryExpanded && visibleCards.length > INITIAL_VISIBLE_COUNT) {
-        visibleCards.slice(INITIAL_VISIBLE_COUNT).forEach((card) => {
-          card.classList.add("is-collapsed");
-        });
+        visibleCards.slice(INITIAL_VISIBLE_COUNT).forEach((card) => card.classList.add("is-collapsed"));
         toggleGalleryBtn.style.display = "inline-flex";
         toggleGalleryBtn.textContent = `Показати всі фото (${visibleCards.length})`;
       } else if (visibleCards.length > INITIAL_VISIBLE_COUNT) {
@@ -740,11 +768,9 @@
       isGalleryExpanded = !isGalleryExpanded;
       updateGalleryVisibility();
     });
-
     document.querySelectorAll('a[href="#portfolio"]').forEach((link) => {
       link.addEventListener("click", expandGalleryForSection);
     });
-
     window.addEventListener("hashchange", () => {
       if (location.hash === "#portfolio") expandGalleryForSection();
     });
@@ -755,11 +781,8 @@
         updateGalleryVisibility();
       };
       img.addEventListener("error", hideBroken, { once: true });
-      if (img.complete && img.naturalWidth === 0) {
-        img.closest(".room-card")?.classList.add("is-broken");
-      }
+      if (img.complete && img.naturalWidth === 0) img.closest(".room-card")?.classList.add("is-broken");
     });
-
     updateGalleryVisibility();
 
     const lightbox = document.getElementById("lightbox");
@@ -778,7 +801,6 @@
         lightbox.setAttribute("aria-hidden", "false");
       });
     });
-
     function closeLightbox() {
       lightbox.classList.remove("open");
       lightbox.setAttribute("aria-hidden", "true");
@@ -787,6 +809,88 @@
     lightboxClose.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox(); });
+
+    const reviewsGrid = document.getElementById("reviewsGrid");
+    const REVIEWS_STORAGE_KEY = "tochka_remontu_pending_reviews";
+
+    function renderPendingReview(item) {
+      const rating = Math.min(5, Math.max(1, Number(item.rating) || 5));
+      const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+      const article = document.createElement("article");
+      article.className = "review-card";
+
+      const top = document.createElement("div");
+      const topBar = document.createElement("div");
+      topBar.className = "review-top";
+      const starsEl = document.createElement("div");
+      starsEl.className = "review-stars";
+      starsEl.textContent = stars;
+      const badge = document.createElement("span");
+      badge.className = "review-pending";
+      badge.textContent = "На перевірці";
+      topBar.append(starsEl, badge);
+
+      const quote = document.createElement("p");
+      quote.className = "review-quote";
+      quote.textContent = `«${item.review}»`;
+      top.append(topBar, quote);
+
+      const author = document.createElement("div");
+      author.className = "review-author";
+      const strong = document.createElement("strong");
+      strong.textContent = item.name;
+      const span = document.createElement("span");
+      span.textContent = item.meta || "Клієнт";
+      author.append(strong, span);
+
+      article.append(top, author);
+      reviewsGrid.appendChild(article);
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) saved.forEach(renderPendingReview);
+    } catch {}
+
+    const reviewForm = document.getElementById("reviewForm");
+    const reviewStatus = document.getElementById("reviewStatus");
+    reviewForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      reviewStatus.textContent = "Надсилаємо відгук...";
+      reviewStatus.style.color = "#0f243e";
+      const data = Object.fromEntries(new FormData(reviewForm).entries());
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        if (result.success) {
+          const item = {
+            name: String(data.name || "").trim(),
+            meta: String(data.meta || "").trim(),
+            rating: Number(data.rating || 5),
+            review: String(data.review || "").trim()
+          };
+          renderPendingReview(item);
+          try {
+            const current = JSON.parse(localStorage.getItem(REVIEWS_STORAGE_KEY) || "[]");
+            current.push(item);
+            localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(current.slice(-10)));
+          } catch {}
+          reviewStatus.textContent = "Дякуємо! Відгук надіслано на перевірку.";
+          reviewStatus.style.color = "#15803d";
+          reviewForm.reset();
+        } else {
+          reviewStatus.textContent = "Помилка відправки. Спробуйте ще раз.";
+          reviewStatus.style.color = "#b91c1c";
+        }
+      } catch {
+        reviewStatus.textContent = "Немає з’єднання. Спробуйте ще раз.";
+        reviewStatus.style.color = "#b91c1c";
+      }
+    });
 
     const form = document.getElementById("leadForm");
     const statusEl = document.getElementById("formStatus");
