@@ -1,4 +1,4 @@
-ь<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
@@ -219,7 +219,8 @@
       cursor: pointer;
       transition: transform 0.25s, box-shadow 0.25s;
     }
-    .room-card.is-broken { display: none; }
+    .room-card.is-broken,
+    .room-card.is-collapsed { display: none; }
     .room-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .room-card img {
       position: absolute;
@@ -231,6 +232,23 @@
       transition: transform 0.4s;
     }
     .room-card:hover img { transform: scale(1.03); }
+    .gallery-actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-secondary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { background: var(--navy-mid); transform: translateY(-1px); }
 
     /* Lightbox */
     .lightbox {
@@ -493,6 +511,10 @@
         <div class="room-card"><img src="24.jpg" alt="Простора зала з глянцевою плиткою" /></div>
         <div class="room-card"><img src="25.jpg" alt="Душова в контрастному мармурі" /></div>
       </div>
+
+      <div class="gallery-actions">
+        <button class="btn-secondary" id="toggleGalleryBtn" type="button">Показати всі фото</button>
+      </div>
     </div>
   </section>
 
@@ -684,11 +706,61 @@
     const fabMenu = document.getElementById("fabMenu");
     fabToggle.addEventListener("click", () => { fabMenu.classList.toggle("open"); });
 
-    document.querySelectorAll(".room-card img").forEach((img) => {
-      const hideBroken = () => img.closest(".room-card")?.classList.add("is-broken");
-      img.addEventListener("error", hideBroken, { once: true });
-      if (img.complete && img.naturalWidth === 0) hideBroken();
+    const galleryGrid = document.getElementById("tab-designs");
+    const toggleGalleryBtn = document.getElementById("toggleGalleryBtn");
+    const INITIAL_VISIBLE_COUNT = 6;
+    let isGalleryExpanded = location.hash === "#portfolio";
+
+    function updateGalleryVisibility() {
+      const cards = Array.from(galleryGrid.querySelectorAll(".room-card"));
+      const visibleCards = cards.filter((card) => !card.classList.contains("is-broken"));
+
+      cards.forEach((card) => card.classList.remove("is-collapsed"));
+
+      if (!isGalleryExpanded && visibleCards.length > INITIAL_VISIBLE_COUNT) {
+        visibleCards.slice(INITIAL_VISIBLE_COUNT).forEach((card) => {
+          card.classList.add("is-collapsed");
+        });
+        toggleGalleryBtn.style.display = "inline-flex";
+        toggleGalleryBtn.textContent = `Показати всі фото (${visibleCards.length})`;
+      } else if (visibleCards.length > INITIAL_VISIBLE_COUNT) {
+        toggleGalleryBtn.style.display = "inline-flex";
+        toggleGalleryBtn.textContent = "Згорнути до 6 фото";
+      } else {
+        toggleGalleryBtn.style.display = "none";
+      }
+    }
+
+    function expandGalleryForSection() {
+      isGalleryExpanded = true;
+      updateGalleryVisibility();
+    }
+
+    toggleGalleryBtn?.addEventListener("click", () => {
+      isGalleryExpanded = !isGalleryExpanded;
+      updateGalleryVisibility();
     });
+
+    document.querySelectorAll('a[href="#portfolio"]').forEach((link) => {
+      link.addEventListener("click", expandGalleryForSection);
+    });
+
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#portfolio") expandGalleryForSection();
+    });
+
+    document.querySelectorAll(".room-card img").forEach((img) => {
+      const hideBroken = () => {
+        img.closest(".room-card")?.classList.add("is-broken");
+        updateGalleryVisibility();
+      };
+      img.addEventListener("error", hideBroken, { once: true });
+      if (img.complete && img.naturalWidth === 0) {
+        img.closest(".room-card")?.classList.add("is-broken");
+      }
+    });
+
+    updateGalleryVisibility();
 
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
