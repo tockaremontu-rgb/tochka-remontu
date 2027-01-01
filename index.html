@@ -85,7 +85,7 @@
     /* Головний екран (Hero) */
     .hero {
       position: relative;
-      background: linear-gradient(125deg, rgba(8, 19, 34, 0.94) 0%, rgba(15, 36, 62, 0.88) 58%, rgba(22, 51, 87, 0.84) 100%), url("2eed1e14-77ce-4719-b925-4b1eaa318c4c.webp") center/cover no-repeat;
+      background: linear-gradient(125deg, rgba(8, 19, 34, 0.94) 0%, rgba(15, 36, 62, 0.88) 58%, rgba(22, 51, 87, 0.84) 100%), url("2eed1e14-77ce-4719-b925-4b1eaa318c4c.webp.webp") center/cover no-repeat;
       color: #fff;
       padding: 76px 0 80px;
       border-bottom: 4px solid var(--orange);
@@ -208,7 +208,7 @@
 
     /* Вітрина робіт */
     .showcase-head { margin-bottom: 24px; }
-    .rooms-grid { display: grid; grid-template-columns: minmax(0, 540px); gap: 18px; }
+    .rooms-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .room-card {
       position: relative;
       aspect-ratio: 4 / 3;
@@ -313,7 +313,7 @@
       .nav-links { display: none; }
       .hero-grid { grid-template-columns: 1fr; }
       .hero-pin-card { max-width: 320px; padding: 32px 20px; }
-      .rooms-grid { grid-template-columns: minmax(0, 1fr); }
+      .rooms-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
       .nav { height: 74px; }
@@ -322,6 +322,7 @@
       .hero { padding: 56px 0 60px; }
       .pin-circle { width: 136px; height: 136px; }
       .pin-circle svg { width: 76px; height: 76px; }
+      .rooms-grid { grid-template-columns: 1fr; }
       .contact-box { padding: 24px 20px; }
     }
   </style>
@@ -475,9 +476,33 @@
       </div>
 
       <div id="tab-designs" class="rooms-grid">
-        <div class="room-card">
-          <img src="297d8f43-8d63-4fc9-a3a8-2f96b7106333.webp" alt="Інтер’єр вітальні" />
-        </div>
+        <div class="room-card"><img src="5.webp" alt="Інтер’єр вітальні та кухні" /></div>
+        <div class="room-card"><img src="8.webp" alt="Кухня з відкритими полицями" /></div>
+        <div class="room-card"><img src="9.webp" alt="Вітальня з підсвіткою" /></div>
+        <div class="room-card"><img src="10.webp" alt="Студія з трековим освітленням" /></div>
+        <div class="room-card"><img src="2.jpg" alt="ТВ-зона з підсвіткою" /></div>
+        <div class="room-card"><img src="2eed1e14-77ce-4719-b925-4b1eaa318c4c.webp.webp" alt="Санвузол зі скляною душовою" /></div>
+        <div class="room-card"><img src="3.jpg" alt="Ванна кімната з дзеркалом" /></div>
+        <div class="room-card"><img src="4.webp" alt="Спальня з дерев’яними рейками" /></div>
+        <div class="room-card"><img src="18.jpg" alt="Спальня зі світлою шафою" /></div>
+        <div class="room-card"><img src="19_2.jpg" alt="Обідня зона з круглим столом" /></div>
+        <div class="room-card"><img src="20_2.jpg" alt="Вітальня з каміном і молдингами" /></div>
+        <div class="room-card"><img src="11.webp" alt="Простора ванна кімната з вікном" /></div>
+        <div class="room-card"><img src="12.jpg" alt="Затишна спальня з бра" /></div>
+        <div class="room-card"><img src="13.jpg" alt="Сучасна кухня з технікою" /></div>
+        <div class="room-card"><img src="14.webp" alt="Вітальня з дерев’яною стінкою" /></div>
+        <div class="room-card"><img src="16.webp" alt="Колаж інтер’єрних рішень" /></div>
+        <div class="room-card"><img src="17.webp" alt="Душова зі скляною перегородкою" /></div>
+        <div class="room-card"><img src="30_2.jpg" alt="Ревізійний люк у плитці" /></div>
+        <div class="room-card"><img src="31.jpg" alt="Санвузол з нішею та ванною" /></div>
+        <div class="room-card"><img src="32.jpg" alt="Кімната з підготовленими стінами" /></div>
+        <div class="room-card"><img src="297d8f43-8d63-4fc9-a3a8-2f96b7106333.webp.webp" alt="Вітальня з панорамними вікнами" /></div>
+        <div class="room-card"><img src="21_2.jpg" alt="Ванна зона з колонами" /></div>
+        <div class="room-card"><img src="23_2.jpg" alt="Душова зона в сірій плитці" /></div>
+        <div class="room-card"><img src="24_2.jpg" alt="Простора зала з глянцевою плиткою" /></div>
+        <div class="room-card"><img src="25_2.jpg" alt="Душова в контрастному мармурі" /></div>
+        <div class="room-card"><img src="26_2.jpg" alt="Санвузол у світлому мармурі" /></div>
+        <div class="room-card"><img src="27_2.jpg" alt="Ванна з нішею та прихованим монтажем" /></div>
       </div>
     </div>
   </section>
